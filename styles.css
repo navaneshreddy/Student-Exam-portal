@@ -1,0 +1,175 @@
+/* styles.css */
+:root {
+    --primary: #2563eb;
+    --background: #f5f7fa;
+    --text: #333;
+    --not-visited: gray;
+    --not-answered: red;
+    --answered: green;
+    --marked-review: purple;
+    --answered-marked: darkgreen;
+}
+
+body.dark-mode {
+    --background: #1a202c;
+    --text: #f7fafc;
+    --primary: #4299e1;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    transition: all 0.3s ease;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--primary);
+    color: white;
+    padding: 10px;
+}
+
+.timer {
+    font-weight: bold;
+}
+
+#timer-display.warning {
+    color: orange;
+}
+
+#timer-display.danger {
+    color: red;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.3; }
+}
+
+main {
+    display: flex;
+    height: calc(100vh - 100px);
+}
+
+.question-area {
+    flex: 3;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.palette {
+    flex: 1;
+    background-color: #eee;
+    padding: 10px;
+    border-left: 1px solid #ccc;
+}
+
+.palette button {
+    margin: 5px;
+    padding: 5px 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.palette button.not-visited { background: var(--not-visited); }
+.palette button.not-answered { background: var(--not-answered); }
+.palette button.answered { background: var(--answered); }
+.palette button.marked-review { background: var(--marked-review); }
+.palette button.answered-marked { background: var(--answered-marked); }
+
+footer {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    background-color: var(--primary);
+    color: white;
+}
+
+button {
+    padding: 10px 20px;
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.progress-bar {
+    background: #ddd;
+    height: 10px;
+    margin-bottom: 10px;
+}
+
+#progress-fill {
+    background: var(--primary);
+    height: 100%;
+    transition: width 0.3s;
+}
+
+#options-container label {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#options-container input:checked + span {
+    background: var(--primary);
+    color: white;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+#result-page {
+    padding: 20px;
+}
+
+#pie-chart {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(green 0% 0%, red 0% 100%);
+    margin: 20px auto;
+}
+
+#leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#leaderboard-table th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}

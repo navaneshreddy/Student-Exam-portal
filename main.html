@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Online Examination Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="script.js">
+</head>
+<body>
+    <header>
+        <div class="exam-title">Online Web Development Exam</div>
+        <div class="timer">Time Left: <span id="timer-display">00:00</span></div>
+        <div class="user-info">User: Guest | Section: <span id="current-section">A</span></div>
+        <button id="toggle-theme">Toggle Dark Mode</button>
+        <button id="fullscreen-btn">Enter Fullscreen</button>
+    </header>
+
+    <main>
+        <section class="question-area">
+            <div class="progress-bar">
+                <div id="progress-fill" style="width: 0%;"></div>
+            </div>
+            <p id="progress-text">0% Completed</p>
+            <h2 id="question-text"></h2>
+            <div id="options-container"></div>
+            <div id="warning-message" style="display: none;">Warning: Tab switch detected! Count: <span id="warning-count">0</span></div>
+        </section>
+        <aside class="palette">
+            <h3>Question Palette</h3>
+            <div id="palette-buttons"></div>
+        </aside>
+    </main>
+
+    <footer>
+        <button id="prev-btn">Previous</button>
+        <button id="next-btn">Next</button>
+        <button id="mark-review-btn">Mark for Review</button>
+        <button id="submit-btn">Submit</button>
+    </footer>
+
+    <div id="result-page" style="display: none;">
+        <h1>Exam Results</h1>
+        <p>Total Score: <span id="total-score"></span></p>
+        <p>Accuracy: <span id="accuracy"></span>%</p>
+        <p>Time Taken: <span id="time-taken"></span></p>
+        <div id="section-performance"></div>
+        <div id="pie-chart"></div> <!-- Simple CSS-based pie chart -->
+        <h2>Leaderboard</h2>
+        <table id="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Username</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <button id="restart-btn">Restart Exam</button>
+    </div>
+
+    <div id="modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <p>Are you sure you want to submit?</p>
+            <button id="confirm-submit">Yes</button>
+            <button id="cancel-submit">No</button>
+        </div>
+    </div>
+
+    <audio id="timer-sound" src="https://www.soundjay.com/buttons_c2026/sounds/beep-08b.mp3"></audio> <!-- Free sound effect URL or replace with local -->
+
+    <script src="script.js"></script>
+</body>
+</html>
